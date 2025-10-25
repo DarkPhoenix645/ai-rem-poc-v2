@@ -29,3 +29,29 @@ python -m app.scripts.checkDB # (to check ChromaDB state)
 python -m app.scripts.visualiseChroma # (to visualise the saved RAG info)
 python -m app.scripts.checkRAG # (to check if RAG lookups on ChromaDB are working)
 ```
+
+## AWS Scanning
+
+1. To trigger a scan:
+
+```bash
+curl -X POST http://localhost:8000/scans/trigger -H "Content-Type: application/json" -d '{"scan_name": "Comprehensive AWS IAM Scan"}'
+```
+
+The above will return a 202 and the following body if the scan was successfully queued:
+
+```json
+{
+  "scan_id": "7a09009d-1786-469a-8c46-63ea8856ea3c",
+  "status": "PENDING",
+  "message": "Scan is queued and will be processed shortly.",
+  "findings_count": 0
+}
+```
+
+2. To view scan details and result:
+
+```bash
+curl http://localhost:8000/scans/{scan_id}/status
+curl http://localhost:8000/scans/{scan_id}/results
+```
